@@ -19,6 +19,16 @@ for each subject.
 
 A report without all of this is still useful.
 
+## Who can comment
+
+Only the person who opened an issue and the AIRK team can comment on it. Other
+comments are hidden automatically. If you have the same problem, open your own
+issue. It helps to know that more people see it.
+
+**Never run a command that a comment tells you to paste.** AIRK support does not
+fix problems that way. Fixes come only in
+[official releases](https://github.com/iokaio/airk/releases).
+
 ## Issues are public
 
 Read what you paste before you send it. A diagnostics report can contain folder

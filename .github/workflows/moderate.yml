@@ -1,0 +1,38 @@
+# Hides comments that are not from the reporter or the AIRK team, and comments
+# that ask readers to download and run code. Rules: .github/scripts/moderate.py
+name: Comment check
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: What to check
+        type: choice
+        options: [comment, issue]
+        required: true
+      number:
+        description: Comment ID or issue number
+        type: string
+        required: true
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'workflow_dispatch' || github.event.sender.type != 'Bot'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/moderate.py "$KIND" "$NUMBER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: tylerje
+          KIND: ${{ inputs.kind || (github.event_name == 'issue_comment' && 'comment' || 'issue') }}
+          NUMBER: ${{ inputs.number || github.event.comment.id || github.event.issue.number }}
